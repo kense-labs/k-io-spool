@@ -22,11 +22,7 @@ fn spill_at(s: Spool&, data: const u8[:]) -> i64 {
     if data.len == 0 { return 0; }
     if s.size + data.len <= s.threshold { s.memory.append(data); }
     else if s.path.len == 0 {
-        var path = str(""); if !temp_name(path) || !write_file_atomic(path, s.memory) { return -3; }
-        if !append_file(path, data) {
-            if !delete_file(path) { s.path.append(path); s.sealed = true; }
-            return -3;
-        }
+        var path = str(""); if !temp_name(path) || !write_file_atomic(path, str(s.memory, data)) { return -3; }
         s.path.append(path); s.memory.resize(0);
     } else {
         if stat_size(s.path, false) != s.size || !append_file(s.path, data) { s.sealed = true; return -3; }
