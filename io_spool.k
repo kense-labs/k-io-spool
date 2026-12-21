@@ -42,3 +42,33 @@ inline fn close(s: Spool&) -> bool {
     if s.path.len > 0 && !delete_file(s.path) { return false; }
     s.memory.resize(0); s.path.resize(0); s.size = 0; s.open = false; s.sealed = false; return true;
 }
+inline fn is_spilled(s: const Spool&) -> bool {
+    return s.open && s.path.len > 0;
+}
+inline fn remaining(s: const Spool&) -> i64 {
+    if !s.open || s.sealed { return -1; }
+    return s.limit - s.size;
+}
+inline fn seal(s: Spool&) -> bool {
+    if !s.open { return false; }
+    s.sealed = true;
+    return true;
+}
+inline fn reset(s: Spool&) -> bool {
+    if !s.open { return false; }
+    if s.path.len > 0 && !delete_file(s.path) { return false; }
+    s.memory.resize(0); s.path.resize(0); s.size = 0; s.sealed = false;
+    return true;
+}
+inline fn read_range(s: const Spool&, offset: i64, len: i64, out: u8[>..]&) -> i64 {
+    if !s.open || offset < 0 || len < 0 || offset > s.size || len > s.size - offset { return -1; }
+    if len == 0 { return 0; }
+    if s.path.len == 0 {
+        out.append(s.memory[offset..offset + len]);
+        return len;
+    }
+    var tmp = str("");
+    if !snapshot(s, tmp) { return -3; }
+    out.append(tmp[offset..offset + len]);
+    return len;
+}

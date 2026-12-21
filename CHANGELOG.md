@@ -2,6 +2,11 @@
 
 All notable changes to `k-io-spool` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `is_spilled`, `remaining`, `seal`, `reset`, and `read_range` to complete the `Spool` lifecycle and range-read API.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

@@ -3,8 +3,16 @@
 建议导入名为 `io_spool`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-spill_at(input, options) -> Result
-spool_diagnostic(error) -> Diagnostic
+create(s&, threshold, limit) -> bool
+spill_at(s&, data) -> i64
+snapshot(s&, out&) -> bool
+read_range(s&, offset, len, out&) -> i64
+is_spilled(s&) -> bool
+remaining(s&) -> i64
+seal(s&) -> bool
+reset(s&) -> bool
+close(s&) -> bool
+spool_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

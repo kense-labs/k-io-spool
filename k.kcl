@@ -1,6 +1,6 @@
 package {
     name = "io_spool"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0012 K 内存转磁盘缓存 (基础库 / 字节与流)"
